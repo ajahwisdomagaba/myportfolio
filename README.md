@@ -63,6 +63,7 @@ React, TypeScript, Vite, Hono, Prisma, PostgreSQL, Render
 
 Full-stack gifting commerce app with a ~197-product catalog, wallet checkout, admin console, referrals and account tiers, and email templates (password reset, welcome promo, promo-code broadcast, new-product promos).
 
+- Live site: [swifthubsocials.com](https://swifthubsocials.com)
 - Code: [swifthub](https://github.com/ajahwisdomagaba/swifthub)
 
 ### NYSC-Connect backend
