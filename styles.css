@@ -1090,6 +1090,15 @@ html[data-theme="dark"] .theme-toggle .sun {
     height: 64%
 }
 
+.device-stage.is-swifthub .device-wide {
+    object-position: top center
+}
+
+.device-stage.is-swifthub .device-narrow {
+    height: 68%;
+    object-position: top center
+}
+
 @media (max-width: 800px) {
     .card-art.device-stage,
     .card.wide .card-art.device-stage {

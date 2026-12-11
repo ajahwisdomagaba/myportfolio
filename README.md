@@ -25,14 +25,15 @@ The resume PDF is `Ajah_Wisdom_Agaba.pdf`. The TechCrush certificate is `TechCru
 
 ## Professional summary
 
-Computer Science student at Ambrose Alli University with hands-on full-stack development experience and a strong UI and product-design foundation. Proficient in engineering scalable backend APIs and interactive web applications using JavaScript, Python, Django, Node.js, and SQL/NoSQL databases. Completed a 15-week backend development bootcamp and built NYSC-Connect during it.
+Computer Science student at Ambrose Alli University with hands-on full-stack development experience and a strong UI and product-design foundation. Proficient in engineering scalable backend APIs and interactive web applications using TypeScript, React, JavaScript, Python, Django, Node.js, and SQL/NoSQL databases. Currently building SwiftHub (gifting commerce). Completed a 15-week backend development bootcamp and built NYSC-Connect during it.
 
 ## Technical skills
 
-- **Languages:** JavaScript, Python, SQL, HTML5, CSS3
-- **Backend:** Node.js, Express, Django, Django REST Framework, RESTful APIs, JWT authentication
+- **Languages:** TypeScript, JavaScript, Python, SQL, HTML5, CSS3
+- **Frontend:** React, Vite, responsive UI
+- **Backend:** Node.js, Hono, Express, Prisma, Django, Django REST Framework, RESTful APIs, JWT authentication
 - **Databases:** PostgreSQL, MySQL, MongoDB, Mongoose
-- **Tools:** Git, GitHub, Cloudinary, Postman
+- **Tools:** Git, GitHub, Cloudinary, Postman, Render
 - **Design:** UI/UX, brand identity, design systems
 
 ## Work experience
@@ -55,6 +56,14 @@ SwiftSMS (SMS verification and virtual number platform) · January 2026 – Pres
 - Wrote technical documentation, marketing copy, and promotional scripts for user onboarding.
 
 ## Projects
+
+### SwiftHub
+
+React, TypeScript, Vite, Hono, Prisma, PostgreSQL, Render
+
+Full-stack gifting commerce app with a ~197-product catalog, wallet checkout, admin console, referrals and account tiers, and email templates (password reset, welcome promo, promo-code broadcast, new-product promos).
+
+- Code: [swifthub](https://github.com/ajahwisdomagaba/swifthub)
 
 ### NYSC-Connect backend
 
