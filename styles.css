@@ -1091,12 +1091,14 @@ html[data-theme="dark"] .theme-toggle .sun {
 }
 
 .device-stage.is-swifthub .device-wide {
-    object-position: top center
+    object-fit: cover;
+    object-position: center top
 }
 
 .device-stage.is-swifthub .device-narrow {
-    height: 68%;
-    object-position: top center
+    height: 72%;
+    object-fit: cover;
+    object-position: center top
 }
 
 @media (max-width: 800px) {
