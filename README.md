@@ -14,7 +14,7 @@ python -m http.server 8765
 
 Then visit `http://127.0.0.1:8765/`.
 
-The resume PDF is `Ajah_Wisdom_Agaba.pdf`. The TechCrush certificate is `TechCrush-Backend-Certificate.pdf`.
+The resume PDF is `Ajah_Wisdom_Agaba.pdf`. The TechCrush certificate is `TechCrush-Backend-Certificate.pdf`. The Google Coursera certificate is `Coursera-Foundations-of-Project-Management.pdf`.
 
 ## Contact
 
@@ -25,7 +25,7 @@ The resume PDF is `Ajah_Wisdom_Agaba.pdf`. The TechCrush certificate is `TechCru
 
 ## Professional summary
 
-Computer Science student at Ambrose Alli University with hands-on full-stack development experience and a strong UI and product-design foundation. Proficient in engineering scalable backend APIs and interactive web applications using TypeScript, React, JavaScript, Python, Django, Node.js, and SQL/NoSQL databases. Currently building SwiftHub (gifting commerce). Completed a 15-week backend development bootcamp and built NYSC-Connect during it.
+Computer Science student at Ambrose Alli University with hands-on full-stack development experience and a strong UI and product-design foundation. Proficient in engineering scalable backend APIs and interactive web applications using TypeScript, React, JavaScript, Python, Django, Node.js, and SQL/NoSQL databases. Currently building SwiftHub (gifting commerce). Completed a 15-week backend development bootcamp and built NYSC-Connect during it. Completed the Protech Rise Cohort 1 Azure capstone. Completed Google’s Foundations of Project Management course on Coursera.
 
 ## Technical skills
 
@@ -34,7 +34,9 @@ Computer Science student at Ambrose Alli University with hands-on full-stack dev
 - **Backend:** Node.js, Hono, Express, Prisma, Django, Django REST Framework, RESTful APIs, JWT authentication
 - **Databases:** PostgreSQL, MySQL, MongoDB, Mongoose
 - **Tools:** Git, GitHub, Cloudinary, Postman, Render
+- **Cloud:** Microsoft Azure, Azure CLI, Linux virtual machines, App Service, Blob Storage, Azure Monitor
 - **Design:** UI/UX, brand identity, design systems
+- **Practice:** Project management, project planning, project lifecycle
 
 ## Work experience
 
@@ -101,11 +103,25 @@ Student finance app with responsive layouts and live expense categorization and 
 - Live site: [budgetbasicstw.netlify.app](https://budgetbasicstw.netlify.app/)
 - Code: [BudgetBasics](https://github.com/ajahwisdomagaba/BudgetBasics)
 
+### Protech Rise Azure Capstone
+
+Microsoft Azure, Azure CLI, Linux, App Service, Blob Storage, Azure Monitor · Protech Rise Cohort 1
+
+Beginner Azure lab for a small business pilot: tagged resource group, Linux VM with internet SSH blocked, private Blob Storage, App Service site with a health check, metrics and an alert, a documented troubleshooting case, and a VM backup. Lab resources were cleaned up after submission. The evidence repository is private.
+
 ## Education
 
 **B.Sc. Computer Science** — Ambrose Alli University, Ekpoma, Edo State · Expected 2027
 
 ## Certifications
+
+**Protech Rise Azure Capstone** — Protech Rise Academy, Cohort 1 · Completed December 2026
+
+Hands-on Microsoft Azure Fundamentals capstone covering compute, storage, networking, hosting, monitoring, backup, and cleanup.
+
+**Foundations of Project Management** — Google, offered through Coursera · Completed 23 December 2026
+
+Course certificate. Verify at [coursera.org/verify/NVNTADCJRWOZ](https://coursera.org/verify/NVNTADCJRWOZ).
 
 **Backend Development Bootcamp Scholarship (Beginners)** — TechCrush · Completed 22 October 2026
 

@@ -477,6 +477,22 @@ nav a.is-hot {
     color: #317b6b
 }
 
+.azure {
+    background: #c5d8f0
+}
+
+.azure .map i {
+    background: #3b6ea8
+}
+
+.azure small {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    font: 9px "DM Mono";
+    color: #1f4f86
+}
+
 .card-body {
     padding: 25px;
     position: relative
