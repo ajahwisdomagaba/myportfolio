@@ -173,68 +173,197 @@
     });
   });
 
+  var snippetOrder = ["catalog", "auth", "blog"];
   var snippets = {
     catalog: {
       file: "swifthub/products.ts",
-      html:
-        '<span class="cm">// SwiftHub catalog query</span>\n' +
-        '<span class="kw">export async function</span> <span class="fn">listPublishedProducts</span>() {\n' +
-        '  <span class="kw">const</span> products = <span class="kw">await</span> prisma.product.<span class="fn">findMany</span>({\n' +
-        '    where: { published: <span class="kw">true</span> },\n' +
-        '    take: <span class="nm">24</span>,\n' +
-        '    orderBy: { createdAt: <span class="st">"desc"</span> },\n' +
+      code:
+        "// SwiftHub catalog query\n" +
+        "export async function listPublishedProducts() {\n" +
+        "  const products = await prisma.product.findMany({\n" +
+        "    where: { published: true },\n" +
+        "    take: 24,\n" +
+        '    orderBy: { createdAt: "desc" },\n' +
         "  });\n" +
-        '  <span class="kw">return</span> products;\n' +
+        "  return products;\n" +
         "}"
     },
     auth: {
       file: "nysc-connect/auth.js",
-      html:
-        '<span class="cm">// Role-aware JWT guard used by protected routes</span>\n' +
-        '<span class="kw">function</span> <span class="fn">requireAuth</span>(req, res, next) {\n' +
-        '  <span class="kw">const</span> header = req.headers.authorization || <span class="st">""</span>;\n' +
-        '  <span class="kw">const</span> token = header.<span class="fn">startsWith</span>(<span class="st">"Bearer "</span>) ? header.<span class="fn">slice</span>(<span class="nm">7</span>) : <span class="kw">null</span>;\n' +
-        '  <span class="kw">if</span> (!token) <span class="kw">return</span> res.<span class="fn">status</span>(<span class="nm">401</span>).<span class="fn">json</span>({ error: <span class="st">"Unauthorized"</span> });\n' +
-        '  req.user = jwt.<span class="fn">verify</span>(token, process.env.JWT_SECRET);\n' +
-        '  <span class="fn">next</span>();\n' +
+      code:
+        "// Role-aware JWT guard used by protected routes\n" +
+        "function requireAuth(req, res, next) {\n" +
+        '  const header = req.headers.authorization || "";\n' +
+        '  const token = header.startsWith("Bearer ") ? header.slice(7) : null;\n' +
+        '  if (!token) return res.status(401).json({ error: "Unauthorized" });\n' +
+        "  req.user = jwt.verify(token, process.env.JWT_SECRET);\n" +
+        "  next();\n" +
         "}"
     },
     blog: {
       file: "blog/models.py",
-      html:
-        '<span class="cm"># Author-owned posts in the Django blog</span>\n' +
-        '<span class="kw">class</span> <span class="fn">Post</span>(models.Model):\n' +
-        '    author = models.<span class="fn">ForeignKey</span>(User, on_delete=models.CASCADE)\n' +
-        '    title = models.<span class="fn">CharField</span>(max_length=<span class="nm">200</span>)\n' +
-        '    body = models.<span class="fn">TextField</span>()\n' +
-        '    published = models.<span class="fn">BooleanField</span>(default=<span class="kw">False</span>)\n' +
+      code:
+        "# Author-owned posts in the Django blog\n" +
+        "class Post(models.Model):\n" +
+        "    author = models.ForeignKey(User, on_delete=models.CASCADE)\n" +
+        "    title = models.CharField(max_length=200)\n" +
+        "    body = models.TextField()\n" +
+        "    published = models.BooleanField(default=False)\n" +
         "\n" +
-        '    <span class="kw">def</span> <span class="fn">can_edit</span>(self, user):\n' +
-        '        <span class="kw">return</span> user.is_authenticated <span class="kw">and</span> self.author_id == user.id'
+        "    def can_edit(self, user):\n" +
+        "        return user.is_authenticated and self.author_id == user.id"
     }
   };
 
   var codeFile = document.getElementById("code-file");
   var codeView = document.getElementById("code-view");
   var copyBtn = document.getElementById("copy-code");
+  var codeSection = document.getElementById("code");
+  var currentSnippet = "catalog";
+  var typeTimer = 0;
+  var cycleTimer = 0;
+  var typedCount = 0;
+  var sectionVisible = false;
 
-  function showSnippet(key) {
-    var snippet = snippets[key];
-    codeFile.textContent = snippet.file;
-    codeView.innerHTML = snippet.html;
+  function escapeHtml(value) {
+    return value
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function highlightCode(source) {
+    var keywords = {
+      export: 1, async: 1, function: 1, const: 1, await: 1, return: 1, true: 1,
+      false: 1, null: 1, if: 1, class: 1, def: 1, and: 1, False: 1, True: 1
+    };
+    var html = "";
+    var i = 0;
+    while (i < source.length) {
+      var ch = source.charAt(i);
+      var next = source.charAt(i + 1);
+      if ((ch === "/" && next === "/") || ch === "#") {
+        var end = source.indexOf("\n", i);
+        if (end === -1) end = source.length;
+        html += '<span class="cm">' + escapeHtml(source.slice(i, end)) + "</span>";
+        i = end;
+        continue;
+      }
+      if (ch === '"' || ch === "'") {
+        var quote = ch;
+        var j = i + 1;
+        while (j < source.length && source.charAt(j) !== quote) {
+          if (source.charAt(j) === "\\") j += 1;
+          j += 1;
+        }
+        j = Math.min(source.length, j + 1);
+        html += '<span class="st">' + escapeHtml(source.slice(i, j)) + "</span>";
+        i = j;
+        continue;
+      }
+      if (/[A-Za-z_]/.test(ch)) {
+        var k = i + 1;
+        while (k < source.length && /[A-Za-z0-9_]/.test(source.charAt(k))) k += 1;
+        var word = source.slice(i, k);
+        var after = source.charAt(k);
+        var cls = keywords[word] ? "kw" : after === "(" ? "fn" : "";
+        html += cls ? '<span class="' + cls + '">' + escapeHtml(word) + "</span>" : escapeHtml(word);
+        i = k;
+        continue;
+      }
+      if (/[0-9]/.test(ch)) {
+        var n = i + 1;
+        while (n < source.length && /[0-9]/.test(source.charAt(n))) n += 1;
+        html += '<span class="nm">' + escapeHtml(source.slice(i, n)) + "</span>";
+        i = n;
+        continue;
+      }
+      if ("{}()[].,;:=<>!+-*/?|&".indexOf(ch) !== -1) {
+        html += '<span class="op">' + escapeHtml(ch) + "</span>";
+        i += 1;
+        continue;
+      }
+      html += escapeHtml(ch);
+      i += 1;
+    }
+    return html;
+  }
+
+  function syncSnippetControls(key) {
     document.querySelectorAll(".code-tab").forEach(function (tab) {
-      tab.classList.toggle("is-active", tab.getAttribute("data-snippet") === key);
+      var active = tab.getAttribute("data-snippet") === key;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    document.querySelectorAll(".code-dot").forEach(function (dot) {
+      dot.classList.toggle("is-active", dot.getAttribute("data-snippet") === key);
     });
   }
 
-  document.querySelectorAll(".code-tab").forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      showSnippet(tab.getAttribute("data-snippet"));
+  function clearCodeTimers() {
+    if (typeTimer) {
+      clearTimeout(typeTimer);
+      typeTimer = 0;
+    }
+    if (cycleTimer) {
+      clearTimeout(cycleTimer);
+      cycleTimer = 0;
+    }
+  }
+
+  function renderTyped(snippet, count, withCaret) {
+    var visible = snippet.code.slice(0, count);
+    codeView.innerHTML = highlightCode(visible) + (withCaret ? '<span class="code-caret" aria-hidden="true"></span>' : "");
+  }
+
+  function scheduleCycle() {
+    if (reduceMotion || !sectionVisible) return;
+    cycleTimer = setTimeout(function () {
+      var index = snippetOrder.indexOf(currentSnippet);
+      showSnippet(snippetOrder[(index + 1) % snippetOrder.length], false);
+    }, 2800);
+  }
+
+  function typeNext() {
+    var snippet = snippets[currentSnippet];
+    typedCount += 1;
+    var done = typedCount >= snippet.code.length;
+    renderTyped(snippet, typedCount, !done);
+    if (done) {
+      typeTimer = 0;
+      scheduleCycle();
+      return;
+    }
+    typeTimer = setTimeout(typeNext, 28);
+  }
+
+  function showSnippet(key, fromUser) {
+    var snippet = snippets[key];
+    if (!snippet) return;
+    currentSnippet = key;
+    clearCodeTimers();
+    codeFile.textContent = snippet.file;
+    syncSnippetControls(key);
+    copyBtn.textContent = "Copy";
+    if (reduceMotion || !sectionVisible) {
+      typedCount = snippet.code.length;
+      renderTyped(snippet, typedCount, false);
+      if (!reduceMotion && sectionVisible) scheduleCycle();
+      return;
+    }
+    typedCount = 0;
+    renderTyped(snippet, 0, true);
+    typeTimer = setTimeout(typeNext, fromUser ? 120 : 180);
+  }
+
+  document.querySelectorAll(".code-tab, .code-dot").forEach(function (control) {
+    control.addEventListener("click", function () {
+      showSnippet(control.getAttribute("data-snippet"), true);
     });
   });
 
   copyBtn.addEventListener("click", function () {
-    navigator.clipboard.writeText(codeView.innerText).then(function () {
+    navigator.clipboard.writeText(snippets[currentSnippet].code).then(function () {
       copyBtn.textContent = "Copied";
       setTimeout(function () {
         copyBtn.textContent = "Copy";
@@ -242,7 +371,32 @@
     });
   });
 
-  showSnippet("catalog");
+  if ("IntersectionObserver" in window && codeSection) {
+    var codeObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          sectionVisible = entry.isIntersecting;
+          if (sectionVisible) {
+            showSnippet(currentSnippet, false);
+          } else {
+            clearCodeTimers();
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    codeObserver.observe(codeSection);
+  } else {
+    sectionVisible = true;
+    showSnippet("catalog", false);
+  }
+
+  if (!sectionVisible) {
+    typedCount = snippets.catalog.code.length;
+    codeFile.textContent = snippets.catalog.file;
+    renderTyped(snippets.catalog, typedCount, false);
+    syncSnippetControls("catalog");
+  }
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();

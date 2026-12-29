@@ -542,17 +542,25 @@
             <p class="lead" style="margin:1rem auto 0">Representative snippets from the stacks behind SwiftHub, NYSC-Connect, and the Django blog.</p>
           </div>
           <div class="code-layout reveal">
-            <div class="code-tabs">
-              <button class="code-tab is-active" type="button" data-snippet="catalog">SwiftHub catalog query</button>
-              <button class="code-tab" type="button" data-snippet="auth">JWT route guard</button>
-              <button class="code-tab" type="button" data-snippet="blog">Django post model</button>
+            <div class="code-tabs" role="tablist" aria-label="Code snippets">
+              <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-snippet="catalog">SwiftHub catalog query</button>
+              <button class="code-tab" type="button" role="tab" aria-selected="false" data-snippet="auth">JWT route guard</button>
+              <button class="code-tab" type="button" role="tab" aria-selected="false" data-snippet="blog">Django post model</button>
             </div>
-            <div class="glass code-panel">
+            <div class="code-panel">
               <div class="code-bar">
+                <div class="code-lights" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </div>
                 <span id="code-file">swifthub/products.ts</span>
                 <button id="copy-code" type="button">Copy</button>
               </div>
-              <pre id="code-view"></pre>
+              <pre id="code-view" aria-live="polite"></pre>
+              <div class="code-pager" id="code-pager" role="tablist" aria-label="Snippet pages">
+                <button class="code-dot is-active" type="button" data-snippet="catalog" aria-label="SwiftHub catalog query"></button>
+                <button class="code-dot" type="button" data-snippet="auth" aria-label="JWT route guard"></button>
+                <button class="code-dot" type="button" data-snippet="blog" aria-label="Django post model"></button>
+              </div>
             </div>
           </div>
         </div>
