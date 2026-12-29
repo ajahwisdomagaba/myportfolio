@@ -1149,31 +1149,72 @@ html[data-theme="light"] .job:nth-child(odd) .job-dot i {
 }
 
 .code-layout {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 3rem;
   align-items: center;
-  gap: 1.5rem;
-  max-width: 52rem;
+  max-width: 72rem;
   margin: 0 auto;
+}
+
+.code-copy h3 {
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.code-copy h3 span {
+  color: var(--accent);
+}
+
+.code-copy p {
+  max-width: 28rem;
+  margin-top: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
 }
 
 .code-tabs {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.65rem;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
 }
 
 .code-tab {
-  padding: 0.7rem 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.95rem 1.05rem;
   border: 1px solid var(--glass-border);
-  border-radius: 999px;
+  border-radius: 0.9rem;
   background: var(--glass-bg);
   color: var(--text-secondary);
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: left;
   cursor: pointer;
   transition: border-color 0.3s, color 0.3s, background 0.3s;
+}
+
+.code-tab i {
+  display: grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 0.4rem;
+  background: rgba(69, 123, 157, 0.16);
+  color: var(--accent);
+  font-style: normal;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+html[data-theme="light"] .code-tab i {
+  background: #e7f6f4;
+  color: #0f9d8f;
 }
 
 .code-tab.is-active,
@@ -1183,16 +1224,21 @@ html[data-theme="light"] .job:nth-child(odd) .job-dot i {
 }
 
 .code-tab.is-active {
-  background: rgba(69, 123, 157, 0.16);
+  background: rgba(69, 123, 157, 0.1);
+}
+
+html[data-theme="light"] .code-tab {
+  background: #ffffff;
+  border-color: #e4ebf1;
 }
 
 html[data-theme="light"] .code-tab.is-active,
 html[data-theme="light"] .code-tab:hover {
-  border-color: rgba(13, 48, 140, 0.5);
+  border-color: rgba(13, 48, 140, 0.35);
 }
 
 html[data-theme="light"] .code-tab.is-active {
-  background: rgba(13, 48, 140, 0.08);
+  background: #ffffff;
 }
 
 .code-panel {
@@ -1556,6 +1602,11 @@ footer {
     grid-template-columns: 1fr 1fr;
   }
 
+  .code-layout {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
   .hero {
     flex-direction: column;
     justify-content: center;
@@ -1667,18 +1718,15 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  .code-layout {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
   .code-panel pre {
     min-height: 16.5rem;
     font-size: 0.8rem;
     padding: 1.1rem 1rem 0.6rem;
-  }
-
-  .code-tabs {
-    width: 100%;
-  }
-
-  .code-tab {
-    flex: 1 1 10rem;
   }
 
   .timeline::before {
