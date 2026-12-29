@@ -2,7 +2,7 @@
 
 **Software Engineer (Full-Stack)** · Lagos, Nigeria
 
-This folder is the recruiter-friendly portfolio: a direct page for hiring managers, with projects, experience, and contact on one scroll. It opens in light mode, follows the system theme until a choice is saved, and the header button switches to dark mode.
+This folder is the portfolio site: a dark, one-page layout with home, about, skills, projects, experience, services, and contact. It opens in dark mode, and the header button switches to light mode.
 
 ## Open the site
 
@@ -19,7 +19,7 @@ The resume PDF is `Ajah_Wisdom_Agaba.pdf`. The TechCrush certificate is `TechCru
 ## Contact
 
 - Email: [ajahwisdomagaba@gmail.com](mailto:ajahwisdomagaba@gmail.com)
-- Phone: [0815 551 4054](tel:+2348155514054)
+- WhatsApp: [0916 130 0202](https://wa.me/2349161300202)
 - GitHub: [github.com/ajahwisdomagaba](https://github.com/ajahwisdomagaba)
 - LinkedIn: [linkedin.com/in/ajahwisdomagaba](https://www.linkedin.com/in/ajahwisdomagaba)
 

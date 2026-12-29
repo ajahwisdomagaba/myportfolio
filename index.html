@@ -6,426 +6,649 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem("recruiter-friendly-theme");
-          var theme = saved === "dark" || saved === "light" ? saved : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          var saved = localStorage.getItem("portfolio-theme");
+          var theme = saved === "dark" || saved === "light" ? saved : "dark";
           document.documentElement.setAttribute("data-theme", theme);
-        } catch (e) {}
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
       })();
     </script>
-    <meta name="description"
-          content="Ajah Wisdom Agaba - full-stack software engineer." />
-    <title>Ajah Wisdom Agaba | Software Engineer</title>
+    <meta
+      name="description"
+      content="Ajah Wisdom Agaba - full-stack software engineer. React, TypeScript, Node.js, Hono, Prisma, Django, PostgreSQL, and Azure."
+    />
+    <title>Ajah Wisdom Agaba | Full-Stack Software Engineer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header>
-      <a class="brand" href="#top">wisdom<span>.</span></a>
-      <input class="nav-toggle" id="nav-toggle" type="checkbox" />
-      <nav id="site-nav">
-        <a href="#work">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
-      </nav>
-      <div class="header-actions">
-        <a class="contact-link" href="#contact">Let's talk <b>↗</b></a>
-        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
-          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z" /></svg>
-          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" /><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6" /></g></svg>
-        </button>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#home"><span>W</span>isdom</a>
+        <nav class="nav" id="site-nav">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#services">Services</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-btn theme-toggle" type="button" aria-pressed="true" aria-label="Switch to light mode">
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z" />
+            </svg>
+          </button>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
       </div>
-      <label class="menu-toggle" for="nav-toggle"><span class="open">Menu</span><span class="close">Close</span></label>
     </header>
-    <main id="top">
-      <section class="hero">
-        <div class="intro">
-          <div class="availability"><i></i> AVAILABLE FOR NEW OPPORTUNITIES</div>
-          <h1>
-            Hi, I’m Wisdom.
-            <br />
-            I build software
-            <br />
-            <em>that works.</em>
-          </h1>
-          <p>Full-stack software engineer with a focus on robust APIs, thoughtful data design, and practical web experiences.</p>
-          <div class="buttons"><a href="#work">See my work <b>↓</b></a><a href="https://github.com/ajahwisdomagaba"
-   target="_blank"
-   rel="noreferrer">GitHub <b>↗</b></a><a href="https://www.linkedin.com/in/ajahwisdomagaba"
-   target="_blank"
-   rel="noreferrer">LinkedIn <b>↗</b></a></div>
-        </div>
-        <div class="profile">
-          <div class="image">
-            <img src="ajah-wisdom-agaba.png"
-                 alt="Ajah Wisdom Agaba" />
-          </div>
-          <div class="profile-text">
-            <b>AJAH WISDOM AGABA</b><span>Full-stack software engineer
-              <br />
-            Lagos, Nigeria</span>
-          </div>
-        </div>
-      </section>
-      <section class="trust">
-        <div>
-          <strong>06</strong><span>technical projects across
-            <br />
-          backend, web, cloud &amp; data</span>
-        </div>
-        <div>
-          <strong>02</strong><span>professional development
-            <br />
-          roles to date</span>
-        </div>
-        <div>
-          <strong>2027</strong><span>expected B.Sc. Computer
-            <br />
-          Science graduation</span>
-        </div>
-        <div><span>Focus areas</span><b>APIs · AUTH · DATA · CLOUD · PRODUCT</b></div>
-      </section>
-      <section id="work" class="work">
-        <div class="heading">
+
+    <main>
+      <section id="home" class="hero">
+        <div class="wrap hero-grid">
           <div>
-            <p>FEATURED PROJECTS</p>
+            <div class="badge"><i></i> Available for new opportunities</div>
+            <h1>Ajah Wisdom <span>Agaba</span></h1>
             <h2>
-              A selection of
-              <br />
-              <em>work I’m proud of.</em>
+              Full-Stack Software Engineer
+              <span class="pipe">|</span>
+              React &amp; TypeScript
+              <span class="gold">|</span>
+              APIs &amp; Product
             </h2>
-          </div>
-          <p>I turn product requirements into secure, clear, and maintainable software.</p>
-        </div>
-        <div class="cards">
-          <article class="card wide">
-            <div class="card-art device-stage is-swifthub">
-              <a class="device-pair"
-                 href="https://swifthubsocials.com"
-                 target="_blank"
-                 rel="noreferrer"
-                 aria-label="Open SwiftHub live site">
-                <img class="device-wide"
-                     src="shots/swifthub-wide.png"
-                     alt="SwiftHub shop homepage on desktop" />
-                <img class="device-narrow"
-                     src="shots/swifthub-narrow.png"
-                     alt="SwiftHub shop homepage on mobile" />
+            <p class="lead">
+              I build full-stack products, secure REST APIs, and practical web experiences.
+              Current focus: SwiftHub, a React, Hono, Prisma, and PostgreSQL gifting platform,
+              with earlier work across Django, Express, MongoDB, and Microsoft Azure.
+            </p>
+            <p class="location">Lagos, Nigeria (UTC+1) · Open to internships and junior roles</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects">
+                View Projects
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+              </a>
+              <a class="btn btn-ghost" href="#contact">Contact Me</a>
+              <a class="btn btn-gold" href="Ajah_Wisdom_Agaba.pdf" download="Ajah_Wisdom_Agaba.pdf">
+                Resume
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
               </a>
             </div>
-            <div class="card-body">
-              <div>
-                <p>01</p>
-                <h3>SwiftHub</h3>
-                <p>Full-stack gifting commerce: ~197-product catalog, wallet checkout, admin console, referrals and tiers, plus transactional and promo email templates.</p>
-              </div>
-              <div class="card-links">
-                <a href="https://swifthubsocials.com"
-                   target="_blank"
-                   rel="noreferrer">Live site <b>↗</b></a>
-                <a href="https://github.com/ajahwisdomagaba/swifthub"
-                   target="_blank"
-                   rel="noreferrer">GitHub <b>↗</b></a>
-              </div>
-              <div class="pills"><span>React</span><span>TypeScript</span><span>Hono</span><span>Prisma</span><span>PostgreSQL</span><span>Vite</span></div>
+            <div class="hero-stats">
+              <div><strong>06</strong><span>Projects</span></div>
+              <i></i>
+              <div><strong>02</strong><span>Work roles</span></div>
+              <i></i>
+              <div><strong>2027</strong><span>B.Sc. CS</span></div>
             </div>
-          </article>
-          <article class="card wide">
-            <div class="card-art connect">
-              <div class="tag">BACKEND APPLICATION</div>
-              <div class="map"><b>MEMBER</b><i></i><b>API</b><i></i><b>ADMIN</b></div>
-              <small>● SYSTEM DESIGN</small>
-            </div>
-            <div class="card-body">
-              <div>
-                <p>02</p>
-                <h3>NYSC-Connect Backend Application</h3>
-                <p>Capstone for the TechCrush Backend Development Bootcamp. Role-based APIs for corps member profiles, accommodation discovery, admin verification, and Cloudinary uploads.</p>
+          </div>
+          <div class="hero-visual">
+            <div class="stage">
+              <div class="stage-back"></div>
+              <div class="stage-card">
+                <div>
+                  <img src="ajah-wisdom-agaba.png" alt="Ajah Wisdom Agaba" />
+                  <h3>Full-Stack Engineer</h3>
+                  <p>Web · APIs · Cloud</p>
+                </div>
               </div>
-              <div class="card-links">
-                <a href="https://github.com/ajahwisdomagaba/NYSC-CONNECT"
-                   target="_blank"
-                   rel="noreferrer">GitHub <b>↗</b></a>
-                <a href="https://nysc-connect.onrender.com"
-                   target="_blank"
-                   rel="noreferrer">Live API <b>↗</b></a>
+              <div class="chip top">prisma.product.findMany()</div>
+              <div class="chip bottom">app.get("/health")</div>
+              <div class="orbs-right">
+                <div class="orb orb-blue">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" /></svg>
+                </div>
+                <div class="orb orb-orange">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" /></svg>
+                </div>
+                <div class="orb orb-neutral">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                </div>
               </div>
-              <div class="pills"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span><span>Cloudinary</span></div>
+              <div class="orbs-left">
+                <div class="orb orb-orange">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                </div>
+                <div class="orb orb-blue">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+                </div>
+              </div>
             </div>
-          </article>
-          <article class="card">
-            <div class="card-art tracker">
-              <div class="tag">APPLICATIONS</div>
-              <strong>6</strong>
+          </div>
+        </div>
+        <a class="scroll-hint" href="#about">
+          Scroll Down
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
+        </a>
+      </section>
+
+      <section id="about" class="section-alt">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="kicker">About</div>
+            <h2>Building software<br /><span>that people can use.</span></h2>
+          </div>
+          <div class="about-grid">
+            <article class="glass about-card reveal">
+              <div class="profile-row">
+                <div class="avatar">
+                  <img src="ajah-wisdom-agaba.png" alt="Ajah Wisdom Agaba" />
+                  <span class="check">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                  </span>
+                </div>
+                <div>
+                  <strong>Ajah Wisdom Agaba</strong>
+                  <span>Full-Stack Software Engineer</span>
+                </div>
+              </div>
               <p>
-                TRACKABLE
-                <br />
-                STAGES
+                Computer Science student at Ambrose Alli University with hands-on full-stack
+                experience and a UI and product-design foundation. I turn product requirements
+                into maintainable software with TypeScript, React, Node.js, Hono, Prisma, Python,
+                Django, and SQL/NoSQL databases.
               </p>
-              <div class="mini-bars">
-                <i></i><i></i><i></i><i></i>
+              <p>
+                I am currently shipping SwiftHub, a gifting commerce platform with catalog,
+                wallet checkout, admin tools, referrals, and email flows. I completed a 15-week
+                TechCrush backend bootcamp and built NYSC-Connect, finished the Protech Rise
+                Cohort 1 Azure capstone, and completed Google’s Foundations of Project Management
+                course on Coursera.
+              </p>
+              <p>
+                Outside of shipping features, I write technical documentation, architecture notes,
+                and study guides, including a JavaScript handbook and an Automata Theory guide.
+              </p>
+              <div class="pills">
+                <span class="pill">TypeScript</span>
+                <span class="pill">React</span>
+                <span class="pill">Node.js</span>
+                <span class="pill">PostgreSQL</span>
+                <span class="pill">Python</span>
+                <span class="pill">Azure</span>
               </div>
-            </div>
-            <div class="card-body">
-              <div>
-                <p>03</p>
-                <h3>Job Application Tracker</h3>
-                <p>Six stages — Saved, Applied, Interview, Offer, Rejected, and Withdrawn — with separate access for job seekers and recruiters.</p>
+            </article>
+            <aside class="reveal">
+              <div class="stat-grid">
+                <div class="glass stat-card"><strong>06</strong><span>Technical projects</span></div>
+                <div class="glass stat-card"><strong>02</strong><span>Development roles</span></div>
+                <div class="glass stat-card"><strong>03</strong><span>Certificates earned</span></div>
+                <div class="glass stat-card"><strong>2027</strong><span>Expected graduation</span></div>
               </div>
-              <a href="https://github.com/ajahwisdomagaba/job-application-tracking"
-                 target="_blank"
-                 rel="noreferrer"
-                 aria-label="View the job application tracker on GitHub">Project details <b>↗</b></a>
-              <div class="pills"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span><span>Cloudinary</span></div>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-art content device-stage is-blog">
-              <a class="device-pair"
-                 href="https://blog-4r6x.onrender.com/"
-                 target="_blank"
-                 rel="noreferrer"
-                 aria-label="Open the Django blog">
-                <img class="device-wide"
-                     src="shots/django-blog-wide.png"
-                     alt="" />
-                <img class="device-narrow"
-                     src="shots/django-blog-narrow.png"
-                     alt="" />
-              </a>
-            </div>
-            <div class="card-body">
-              <div>
-                <p>04</p>
-                <h3>Django Blog Application</h3>
-                <p>Blog backend where signed-in authors publish posts, with role-based authoring, CRUD, migrations, and an admin interface.</p>
+              <div class="glass philosophy">
+                <h3>Core Philosophy</h3>
+                <p>“Clear software is easier to trust, maintain, and ship.”</p>
               </div>
-              <div class="card-links">
-                <a href="https://github.com/ajahwisdomagaba/Blog"
-                   target="_blank"
-                   rel="noreferrer">GitHub <b>↗</b></a>
-                <a href="https://blog-4r6x.onrender.com/"
-                   target="_blank"
-                   rel="noreferrer">Live site <b>↗</b></a>
-              </div>
-              <div class="pills"><span>Python</span><span>Django</span><span>SQLite</span><span>MySQL</span></div>
-            </div>
-          </article>
-          <article class="card wide">
-            <div class="card-art budget device-stage is-budget">
-              <a class="device-pair"
-                 href="https://budgetbasicstw.netlify.app/"
-                 target="_blank"
-                 rel="noreferrer"
-                 aria-label="Open BudgetBasics">
-                <img class="device-wide"
-                     src="shots/budgetbasics-wide.png"
-                     alt="" />
-                <img class="device-narrow"
-                     src="shots/budgetbasics-narrow.png"
-                     alt="" />
-              </a>
-            </div>
-            <div class="card-body">
-              <div>
-                <p>05</p>
-                <h3>BudgetBasics</h3>
-                <p>Student finance app with responsive layouts and live expense categorization and balance updates in the browser.</p>
-              </div>
-              <a href="https://budgetbasicstw.netlify.app/"
-                 target="_blank"
-                 rel="noreferrer"
-                 aria-label="Open the BudgetBasics live site">Live preview <b>↗</b></a>
-              <div class="pills"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-            </div>
-          </article>
-          <article class="card wide">
-            <div class="card-art azure">
-              <div class="tag">AZURE CLOUD LAB</div>
-              <div class="map"><b>VM</b><i></i><b>APP</b><i></i><b>BLOB</b></div>
-              <small>● PROTECH RISE · COHORT 1</small>
-            </div>
-            <div class="card-body">
-              <div>
-                <p>06</p>
-                <h3>Protech Rise Azure Capstone</h3>
-                <p>Capstone for Protech Rise Cohort 1. Built a small Azure lab with a Linux VM, private Blob Storage, an App Service site with a health check, monitoring, a documented fix, and a VM backup, then cleaned up the resources.</p>
-              </div>
-              <div class="pills"><span>Azure</span><span>Azure CLI</span><span>Linux</span><span>App Service</span><span>Blob Storage</span><span>Monitor</span></div>
-            </div>
-          </article>
+            </aside>
+          </div>
         </div>
       </section>
-      <section id="experience" class="experience">
-        <div class="heading">
-          <div>
-            <p>EXPERIENCE</p>
-            <h2>
-              Learning from
-              <br />
-              <em>the real work.</em>
-            </h2>
+
+      <section id="skills">
+        <div class="wrap">
+          <div class="section-head center reveal">
+            <div class="kicker blue">Skills &amp; Expertise</div>
+            <h2>Technical <span>Arsenal</span></h2>
+            <div class="rule"></div>
+          </div>
+          <div class="skill-grid">
+            <article class="glass skill-card reveal">
+              <div class="skill-head">
+                <div class="skill-icon">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                </div>
+                <h3>Languages &amp; Frontend</h3>
+              </div>
+              <div class="skill-tags">
+                <span>TypeScript</span><span>JavaScript</span><span>Python</span><span>SQL</span>
+                <span>HTML5</span><span>CSS3</span><span>React</span><span>Vite</span>
+              </div>
+            </article>
+            <article class="glass skill-card reveal">
+              <div class="skill-head">
+                <div class="skill-icon">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" /></svg>
+                </div>
+                <h3>Backend &amp; Databases</h3>
+              </div>
+              <div class="skill-tags">
+                <span>Node.js</span><span>Hono</span><span>Express</span><span>Prisma</span>
+                <span>Django</span><span>REST APIs</span><span>JWT</span><span>PostgreSQL</span>
+                <span>MySQL</span><span>MongoDB</span>
+              </div>
+            </article>
+            <article class="glass skill-card reveal">
+              <div class="skill-head">
+                <div class="skill-icon">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
+                </div>
+                <h3>Cloud &amp; Platforms</h3>
+              </div>
+              <div class="skill-tags">
+                <span>Microsoft Azure</span><span>Azure CLI</span><span>Linux</span>
+                <span>App Service</span><span>Blob Storage</span><span>Azure Monitor</span>
+                <span>Render</span>
+              </div>
+            </article>
+            <article class="glass skill-card reveal">
+              <div class="skill-head">
+                <div class="skill-icon">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 4H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-5M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" /></svg>
+                </div>
+                <h3>Design &amp; Product</h3>
+              </div>
+              <div class="skill-tags">
+                <span>UI/UX</span><span>Brand identity</span><span>Design systems</span>
+                <span>Responsive UI</span>
+              </div>
+            </article>
+            <article class="glass skill-card reveal">
+              <div class="skill-head">
+                <div class="skill-icon">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                </div>
+                <h3>Tools</h3>
+              </div>
+              <div class="skill-tags">
+                <span>Git</span><span>GitHub</span><span>Postman</span><span>Cloudinary</span>
+                <span>Streamlit</span><span>Google Colab</span>
+              </div>
+            </article>
+            <article class="glass skill-card reveal">
+              <div class="skill-head">
+                <div class="skill-icon">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+                </div>
+                <h3>Practice</h3>
+              </div>
+              <div class="skill-tags">
+                <span>Project management</span><span>Project planning</span>
+                <span>Technical writing</span><span>API documentation</span>
+              </div>
+            </article>
           </div>
         </div>
-        <div class="timeline">
-          <article>
-            <span>2026 — PRESENT</span>
-            <div>
-              <h3>SwiftHub — Full-Stack Gifting Platform</h3>
-              <p>Personal product · React · Hono · Prisma · PostgreSQL</p>
-            </div>
-            <p>Building end-to-end commerce: catalog and admin, wallet checkout, referrals and tiers, and transactional plus promotional email flows.</p>
-          </article>
-          <article>
-            <span>COMPLETED DEC 2026</span>
-            <div>
-              <h3>Protech Rise Azure Capstone</h3>
-              <p>Protech Rise Academy · Cohort 1 · October 2026 – January 2027</p>
-            </div>
-            <p>Completed the Azure capstone: tagged resource group, Linux VM with no internet SSH, private Blob Storage, App Service web app, metrics and alerts, troubleshooting, VM backup, and lab cleanup.</p>
-          </article>
-          <article>
-            <span>COMPLETED 23 DEC 2026</span>
-            <div>
-              <h3>Foundations of Project Management</h3>
-              <p>Google · Coursera · Course certificate</p>
-            </div>
-            <p>Completed the Google course on project management foundations. Verify at <a href="https://coursera.org/verify/NVNTADCJRWOZ" target="_blank" rel="noreferrer">coursera.org/verify/NVNTADCJRWOZ</a>. <a href="Coursera-Foundations-of-Project-Management.pdf">Certificate NVNTADCJRWOZ</a></p>
-          </article>
-          <article>
-            <span>COMPLETED 22 OCT 2026</span>
-            <div>
-              <h3>Backend Development Bootcamp</h3>
-              <p>TechCrush · 15 weeks · Scholarship (Beginners)</p>
-            </div>
-            <p>Learned backend development and built NYSC-Connect as the bootcamp project. Accredited by the American Council of Training and Development. <a href="TechCrush-Backend-Certificate.pdf">Certificate TEC-B38A1291</a></p>
-          </article>
-          <article>
-            <span>JUN 2026 — NOV 2026</span>
-            <div>
-              <h3>Full-Stack Web Development Trainee</h3>
-              <p>Aptech Education · Lekki, Lagos · Industrial Training</p>
-            </div>
-            <p>Built full-stack applications with HTML, CSS, JavaScript, Python, Django, and SQL. Shipped BudgetBasics and a Django blog backend with authentication and content publishing, then documented the work for a technical report and oral exam.</p>
-          </article>
-          <article>
-            <span>JAN 2026 — PRESENT</span>
-            <div>
-              <h3>Freelance Designer &amp; Web Developer</h3>
-              <p>SwiftSMS · SMS Verification &amp; Virtual Number Platform</p>
-            </div>
-            <p>Built responsive interfaces and a provider-selection portal, designed the logo, color, type, and design tokens, and wrote technical documentation and onboarding copy.</p>
-          </article>
+      </section>
+
+      <section id="projects" class="section-alt">
+        <div class="wrap">
+          <div class="section-head center reveal">
+            <div class="kicker blue">Projects</div>
+            <h2>Featured <span>Work</span></h2>
+            <div class="rule"></div>
           </div>
-        </section>
-        <section id="about" class="about">
-          <div>
-            <p>ABOUT</p>
-            <h2>
-              Engineering with
-              <br />
-              <em>clarity and intent.</em>
-            </h2>
+          <div class="project-toolbar reveal">
+            <button class="filter-btn is-active" type="button" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-filter="web">Web</button>
+            <button class="filter-btn" type="button" data-filter="backend">Backend</button>
+            <button class="filter-btn" type="button" data-filter="cloud">Cloud</button>
           </div>
-          <div>
-            <p>I’m a Computer Science student at Ambrose Alli University. I finished a 15-week TechCrush backend bootcamp and built NYSC-Connect there, completed the Protech Rise Cohort 1 Azure capstone, and completed Google’s Foundations of Project Management course on Coursera. I’m currently shipping SwiftHub — a React + Hono + Prisma gifting platform. My skill set spans TypeScript, JavaScript, Python, SQL, React, Node.js, Express, Django, PostgreSQL, MySQL, MongoDB, Microsoft Azure, and project management.</p>
-            <p>Beyond shipping software, I enjoy technical writing, architectural documentation, project planning, and making systems easier for others to understand.</p>
-            <div class="skills"><span>TypeScript</span><span>React</span><span>JavaScript</span><span>Python</span><span>Node.js</span><span>Hono</span><span>Prisma</span><span>Express</span><span>Django</span><span>PostgreSQL</span><span>MongoDB</span><span>REST APIs</span><span>Azure</span><span>Project Management</span></div>
+          <div class="glass note reveal">
+            <strong>Selected work:</strong>
+            These are the projects I can show publicly. Live links and source code are included
+            wherever they are available.
           </div>
-        </section>
-        <section id="contact" class="contact-band">
-          <div class="contact">
-            <p>GET IN TOUCH</p>
-            <h2>
-              Let’s build something
-              <br />
-              <em>worth using.</em>
-            </h2>
-            <div class="contact-links">
-              <a href="mailto:ajahwisdomagaba@gmail.com">ajahwisdomagaba@gmail.com <b>↗</b></a>
-              <a href="https://www.linkedin.com/in/ajahwisdomagaba"
-                 target="_blank"
-                 rel="noreferrer">LinkedIn <b>↗</b></a>
-              <a href="tel:+2349161300202">0916 130 0202 <b>↗</b></a>
-              <a href="Ajah_Wisdom_Agaba.pdf" download="Ajah_Wisdom_Agaba.pdf">Resume <b>↓</b></a>
-              <a href="TechCrush-Backend-Certificate.pdf">TechCrush certificate <b>↓</b></a>
-              <a href="Coursera-Foundations-of-Project-Management.pdf">Google certificate <b>↓</b></a>
+          <div class="project-grid">
+            <article class="glass project-card reveal" data-tags="web backend">
+              <div class="project-media">
+                <img src="shots/swifthub-wide.png" alt="SwiftHub shop homepage" />
+              </div>
+              <div class="project-body">
+                <h3>SwiftHub <span class="kind">Web</span></h3>
+                <p>Full-stack gifting commerce with a catalog of about 197 products, wallet checkout, admin tools, referrals, account tiers, and transactional plus promotional email templates.</p>
+                <div class="project-tags">
+                  <span>React</span><span>TypeScript</span><span>Hono</span><span>Prisma</span><span>PostgreSQL</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://swifthubsocials.com" target="_blank" rel="noreferrer">Live site</a>
+                  <a href="https://github.com/ajahwisdomagaba/swifthub" target="_blank" rel="noreferrer">GitHub</a>
+                </div>
+              </div>
+            </article>
+            <article class="glass project-card reveal" data-tags="backend">
+              <div class="project-media">
+                <div class="project-letter"><b>N</b></div>
+              </div>
+              <div class="project-body">
+                <h3>NYSC-Connect <span class="kind">Backend</span></h3>
+                <p>TechCrush bootcamp capstone. Role-based APIs for corps member profiles, accommodation discovery, admin verification, and Cloudinary uploads with MIME-type and size checks.</p>
+                <div class="project-tags">
+                  <span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span><span>Cloudinary</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://nysc-connect.onrender.com" target="_blank" rel="noreferrer">Live API</a>
+                  <a href="https://github.com/ajahwisdomagaba/NYSC-CONNECT" target="_blank" rel="noreferrer">GitHub</a>
+                </div>
+              </div>
+            </article>
+            <article class="glass project-card reveal" data-tags="backend">
+              <div class="project-media">
+                <div class="project-letter"><b>J</b></div>
+              </div>
+              <div class="project-body">
+                <h3>Job Application Tracker <span class="kind">Backend</span></h3>
+                <p>Tracks applications across Saved, Applied, Interview, Offer, Rejected, and Withdrawn, with separate access for job seekers and recruiters.</p>
+                <div class="project-tags">
+                  <span>Node.js</span><span>Express</span><span>MongoDB</span><span>JWT</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://github.com/ajahwisdomagaba/job-application-tracking" target="_blank" rel="noreferrer">GitHub</a>
+                </div>
+              </div>
+            </article>
+            <article class="glass project-card reveal" data-tags="web backend">
+              <div class="project-media">
+                <img src="shots/django-blog-wide.png" alt="Django blog homepage" />
+              </div>
+              <div class="project-body">
+                <h3>Django Blog <span class="kind">Web</span></h3>
+                <p>Blog backend where signed-in authors publish posts, with role-based authoring, CRUD, migrations, and an admin interface.</p>
+                <div class="project-tags">
+                  <span>Python</span><span>Django</span><span>SQLite</span><span>MySQL</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://blog-4r6x.onrender.com/" target="_blank" rel="noreferrer">Live site</a>
+                  <a href="https://github.com/ajahwisdomagaba/Blog" target="_blank" rel="noreferrer">GitHub</a>
+                </div>
+              </div>
+            </article>
+            <article class="glass project-card reveal" data-tags="web">
+              <div class="project-media">
+                <img src="shots/budgetbasics-wide.png" alt="BudgetBasics homepage" />
+              </div>
+              <div class="project-body">
+                <h3>BudgetBasics <span class="kind">Web</span></h3>
+                <p>Student finance app with responsive layouts and live expense categorization and balance updates in the browser.</p>
+                <div class="project-tags">
+                  <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <div class="project-links">
+                  <a href="https://budgetbasicstw.netlify.app/" target="_blank" rel="noreferrer">Live site</a>
+                  <a href="https://github.com/ajahwisdomagaba/BudgetBasics" target="_blank" rel="noreferrer">GitHub</a>
+                </div>
+              </div>
+            </article>
+            <article class="glass project-card reveal" data-tags="cloud">
+              <div class="project-media">
+                <div class="project-letter"><b>A</b></div>
+              </div>
+              <div class="project-body">
+                <h3>Azure Capstone <span class="kind">Cloud</span></h3>
+                <p>Protech Rise Cohort 1 lab: Linux VM, private Blob Storage, App Service with a health check, monitoring, a documented fix, VM backup, and cleanup.</p>
+                <div class="project-tags">
+                  <span>Azure</span><span>Linux</span><span>App Service</span><span>Blob Storage</span>
+                </div>
+                <div class="project-links">
+                  <a href="#experience">Capstone notes</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="wrap">
+          <div class="section-head center reveal">
+            <div class="kicker">Experience</div>
+            <h2>Career <span>Journey</span></h2>
+          </div>
+          <div class="timeline">
+            <article class="job reveal">
+              <div class="job-spacer"></div>
+              <div class="job-dot" style="background:#457b9d"><i></i></div>
+              <div class="glass job-card">
+                <time style="color:#457b9d;background:#457b9d15">2026 — Present</time>
+                <h3>SwiftHub — Full-Stack Gifting Platform</h3>
+                <p class="org" style="color:#457b9d">Personal product · React · Hono · Prisma · PostgreSQL</p>
+                <p>Building end-to-end commerce: catalog and admin, wallet checkout, referrals and tiers, and transactional plus promotional email flows.</p>
+                <ul>
+                  <li>Shipped the live storefront at swifthubsocials.com with a catalog of about 197 products.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="job reveal">
+              <div class="job-spacer"></div>
+              <div class="job-dot" style="background:#c3e88d"><i></i></div>
+              <div class="glass job-card">
+                <time style="color:#c3e88d;background:#c3e88d22">Jan 2026 — Present</time>
+                <h3>Freelance Designer &amp; Web Developer</h3>
+                <p class="org" style="color:#c3e88d">SwiftSMS · SMS verification and virtual number platform</p>
+                <p>Built responsive interfaces and a provider-selection portal, designed the logo, color, type, and design tokens, and wrote technical documentation and onboarding copy.</p>
+              </div>
+            </article>
+            <article class="job reveal">
+              <div class="job-spacer"></div>
+              <div class="job-dot" style="background:#c792ea"><i></i></div>
+              <div class="glass job-card">
+                <time style="color:#c792ea;background:#c792ea22">Jun 2026 — Nov 2026</time>
+                <h3>Full-Stack Web Development Trainee</h3>
+                <p class="org" style="color:#c792ea">Aptech Education · Lekki, Lagos · Industrial Training</p>
+                <p>Built full-stack applications with HTML, CSS, JavaScript, Python, Django, and SQL. Shipped BudgetBasics and a Django blog backend, then documented the work for a technical report and oral exam.</p>
+              </div>
+            </article>
+            <article class="job reveal">
+              <div class="job-spacer"></div>
+              <div class="job-dot" style="background:#fbbf24"><i></i></div>
+              <div class="glass job-card">
+                <time style="color:var(--accent-yellow);background:var(--accent-yellow-dim)">Completed 22 Oct 2026</time>
+                <h3>Backend Development Bootcamp</h3>
+                <p class="org" style="color:var(--accent-yellow)">TechCrush · 15 weeks · Scholarship (Beginners)</p>
+                <p>Learned backend development and built NYSC-Connect as the bootcamp project. Accredited by the American Council of Training and Development.</p>
+                <ul>
+                  <li><a href="TechCrush-Backend-Certificate.pdf">Certificate TEC-B38A1291</a></li>
+                </ul>
+              </div>
+            </article>
+            <article class="job reveal">
+              <div class="job-spacer"></div>
+              <div class="job-dot" style="background:#82aaff"><i></i></div>
+              <div class="glass job-card">
+                <time style="color:#82aaff;background:#82aaff22">Completed Dec 2026</time>
+                <h3>Protech Rise Azure Capstone</h3>
+                <p class="org" style="color:#82aaff">Protech Rise Academy · Cohort 1</p>
+                <p>Completed the Azure capstone: tagged resource group, Linux VM with internet SSH blocked, private Blob Storage, App Service web app, metrics and alerts, troubleshooting, VM backup, and lab cleanup.</p>
+              </div>
+            </article>
+            <article class="job reveal">
+              <div class="job-spacer"></div>
+              <div class="job-dot" style="background:#ffcb6b"><i></i></div>
+              <div class="glass job-card">
+                <time style="color:var(--accent-yellow);background:var(--accent-yellow-dim)">Completed 23 Dec 2026</time>
+                <h3>Foundations of Project Management</h3>
+                <p class="org" style="color:var(--accent-yellow)">Google · Coursera · Course certificate</p>
+                <p>Completed the Google course on project management foundations.</p>
+                <ul>
+                  <li>Verify at <a href="https://coursera.org/verify/NVNTADCJRWOZ" target="_blank" rel="noreferrer">coursera.org/verify/NVNTADCJRWOZ</a></li>
+                  <li><a href="Coursera-Foundations-of-Project-Management.pdf">Certificate NVNTADCJRWOZ</a></li>
+                </ul>
+              </div>
+            </article>
+            <article class="job reveal">
+              <div class="job-spacer"></div>
+              <div class="job-dot" style="background:#457b9d"><i></i></div>
+              <div class="glass job-card">
+                <time style="color:#457b9d;background:#457b9d15">Expected 2027</time>
+                <h3>B.Sc. Computer Science</h3>
+                <p class="org" style="color:#457b9d">Ambrose Alli University · Ekpoma, Edo State</p>
+                <p>Coursework includes object-oriented programming, data structures and algorithms, automata theory, database management systems, and software engineering.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="section-alt">
+        <div class="wrap">
+          <div class="service-head reveal">
+            <div>
+              <div class="kicker blue">Services</div>
+              <h2>What I <span>Deliver</span></h2>
+            </div>
+            <div class="line"></div>
+          </div>
+          <div class="service-grid">
+            <article class="glass service-card reveal">
+              <div class="service-top"><span>01</span></div>
+              <h3>Full-Stack Web Applications</h3>
+              <p>Product interfaces and application logic built with React, TypeScript, and a backend that can support real user flows.</p>
+            </article>
+            <article class="glass service-card reveal">
+              <div class="service-top"><span>02</span></div>
+              <h3>REST API Development</h3>
+              <p>Clear endpoints, validation, pagination, and documentation for web and admin clients.</p>
+            </article>
+            <article class="glass service-card reveal">
+              <div class="service-top"><span>03</span></div>
+              <h3>Authentication &amp; Access Control</h3>
+              <p>JWT sessions, role-based routes, and data isolation between user and admin surfaces.</p>
+            </article>
+            <article class="glass service-card reveal">
+              <div class="service-top"><span>04</span></div>
+              <h3>Database Design</h3>
+              <p>Relational and document models for catalogs, accounts, applications, and content publishing.</p>
+            </article>
+            <article class="glass service-card reveal">
+              <div class="service-top"><span>05</span></div>
+              <h3>Cloud &amp; Deployment</h3>
+              <p>Hands-on Azure labs and hosted apps on Render, with health checks, storage, and basic monitoring.</p>
+            </article>
+            <article class="glass service-card reveal">
+              <div class="service-top"><span>06</span></div>
+              <h3>UI, Brand &amp; Documentation</h3>
+              <p>Responsive interfaces, brand tokens, and technical writing that makes a system easier to pick up.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="code">
+        <div class="wrap">
+          <div class="section-head center reveal">
+            <div class="kicker">Engineering in Action</div>
+            <h2>How the <span>work looks</span></h2>
+            <p class="lead" style="margin:1rem auto 0">Representative snippets from the stacks behind SwiftHub, NYSC-Connect, and the Django blog.</p>
+          </div>
+          <div class="code-layout reveal">
+            <div class="code-tabs">
+              <button class="code-tab is-active" type="button" data-snippet="catalog">SwiftHub catalog query</button>
+              <button class="code-tab" type="button" data-snippet="auth">JWT route guard</button>
+              <button class="code-tab" type="button" data-snippet="blog">Django post model</button>
+            </div>
+            <div class="glass code-panel">
+              <div class="code-bar">
+                <span id="code-file">swifthub/products.ts</span>
+                <button id="copy-code" type="button">Copy</button>
+              </div>
+              <pre id="code-view"></pre>
             </div>
           </div>
-        </section>
-      </main>
-      <footer>
-        <span>© 2026 AJAH WISDOM AGABA</span><span>FULL-STACK SOFTWARE ENGINEER</span><a href="Ajah_Wisdom_Agaba.pdf" download="Ajah_Wisdom_Agaba.pdf">RESUME ↓</a><a href="#top">BACK TO TOP ↑</a>
-      </footer>
-      <script>
-        (function () {
-          var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-          var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          if (!finePointer || reduceMotion) return;
+        </div>
+      </section>
 
-          function trackPointer(selector, tiltX, tiltY) {
-            document.querySelectorAll(selector).forEach(function (item) {
-              item.addEventListener("pointermove", function (event) {
-                var rect = item.getBoundingClientRect();
-                var x = event.clientX - rect.left;
-                var y = event.clientY - rect.top;
-                item.classList.add("is-hot");
-                item.style.setProperty("--mx", x + "px");
-                item.style.setProperty("--my", y + "px");
-                item.style.setProperty("--rx", ((y / rect.height) - 0.5) * -tiltX + "deg");
-                item.style.setProperty("--ry", ((x / rect.width) - 0.5) * tiltY + "deg");
-              });
+      <section id="contact" class="section-alt">
+        <div class="wrap">
+          <div class="section-head center reveal">
+            <div class="badge" style="margin-bottom:1.25rem">Get In Touch</div>
+            <h2>Let's <span>Connect</span></h2>
+            <p class="lead" style="margin:1rem auto 0">Have a role, internship, or project in mind? Send a note and I will get back to you.</p>
+          </div>
+          <div class="contact-grid">
+            <form class="glass contact-form reveal" id="contact-form">
+              <div class="form-row">
+                <div>
+                  <label for="name">Name</label>
+                  <input id="name" name="name" type="text" placeholder="Your name" required />
+                </div>
+                <div>
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" placeholder="your@email.com" required />
+                </div>
+              </div>
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about the role or project..." required></textarea>
+              <button class="btn btn-primary" type="submit" style="width:100%">Send Message</button>
+            </form>
+            <aside class="contact-side reveal">
+              <div class="glass contact-card">
+                <h3>Get in Touch</h3>
+                <p>I am open to internships, junior full-stack roles, and freelance product work.</p>
+                <div class="contact-item">
+                  <div class="skill-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                  </div>
+                  <div>
+                    <small>Email</small>
+                    <a href="mailto:ajahwisdomagaba@gmail.com">ajahwisdomagaba@gmail.com</a>
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <div class="skill-icon">
+                    <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.43-9.91 9.9 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.43 9.91-9.9C21.95 6.43 17.5 2 12.04 2zm5.79 14.16c-.24.68-1.4 1.26-1.94 1.34-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.97-4.4-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.93 1.94 1.22 2.21 1.36.28.14.44.12.6-.07.16-.19.7-.81.88-1.09.19-.28.37-.23.62-.14.26.1 1.63.77 1.91.91.28.14.47.21.54.32.07.12.07.68-.17 1.36z"/></svg>
+                  </div>
+                  <div>
+                    <small>WhatsApp</small>
+                    <a href="https://wa.me/2349161300202" target="_blank" rel="noopener noreferrer">0916 130 0202</a>
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <div class="skill-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                  </div>
+                  <div>
+                    <small>Location</small>
+                    <span>Lagos, Nigeria</span>
+                  </div>
+                </div>
+              </div>
+              <div class="glass contact-card">
+                <h3>Files</h3>
+                <div class="resource-list">
+                  <a href="Ajah_Wisdom_Agaba.pdf" download="Ajah_Wisdom_Agaba.pdf">Download resume</a>
+                  <a href="TechCrush-Backend-Certificate.pdf">TechCrush certificate</a>
+                  <a href="Coursera-Foundations-of-Project-Management.pdf">Google certificate</a>
+                  <a href="https://github.com/ajahwisdomagaba" target="_blank" rel="noreferrer">GitHub</a>
+                  <a href="https://www.linkedin.com/in/ajahwisdomagaba" target="_blank" rel="noreferrer">LinkedIn</a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
 
-              item.addEventListener("pointerleave", function () {
-                item.classList.remove("is-hot");
-                item.style.setProperty("--rx", "0deg");
-                item.style.setProperty("--ry", "0deg");
-              });
-            });
-          }
+    <footer>
+      <div class="wrap footer-inner">
+        <a class="footer-mark" href="#home">W</a>
+        <nav class="footer-nav">
+          <a href="#services">Services</a>
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/ajahwisdomagaba" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/ajahwisdomagaba" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="mailto:ajahwisdomagaba@gmail.com">Email</a>
+        </div>
+        <p class="copyright">© 2026 Ajah Wisdom Agaba</p>
+      </div>
+    </footer>
 
-          trackPointer(".work .card", 7, 8);
-          trackPointer(".skills span", 5, 6);
-          trackPointer(".buttons a", 5, 6);
-          trackPointer("#site-nav a", 5, 6);
-        })();
-
-        document.querySelectorAll("#site-nav a").forEach(function (link) {
-          link.addEventListener("click", function () {
-            document.getElementById("nav-toggle").checked = false;
-          });
-        });
-
-        var themeToggle = document.querySelector(".theme-toggle");
-
-        function syncThemeToggle() {
-          var dark = document.documentElement.getAttribute("data-theme") === "dark";
-          themeToggle.setAttribute("aria-pressed", dark ? "true" : "false");
-          themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-        }
-
-        themeToggle.addEventListener("click", function () {
-          var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-          document.documentElement.setAttribute("data-theme", next);
-          try {
-            localStorage.setItem("recruiter-friendly-theme", next);
-          } catch (e) {}
-          syncThemeToggle();
-        });
-
-        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (event) {
-          var saved;
-          try {
-            saved = localStorage.getItem("recruiter-friendly-theme");
-          } catch (e) {
-            return;
-          }
-          if (saved === "dark" || saved === "light") return;
-          document.documentElement.setAttribute("data-theme", event.matches ? "dark" : "light");
-          syncThemeToggle();
-        });
-
-        syncThemeToggle();
-      </script>
-    </body>
-  </html>
+    <button class="to-top" type="button" aria-label="Back to top">↑</button>
+    <script src="script.js"></script>
+  </body>
+</html>
